@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Tags -->
+  <title>PrimeDuplex | Shop My Designs</title>
+  <meta name="description" content="Explore and shop the latest print-on-demand designs from PrimeDuplex on Redbubble. T-shirts, sweatshirts, pillows, hats, phone cases, and more!">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Modern Reset and CSS Variables */
+    :root {
+      --bg-color: #0b0c10;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f5f6fa;
+      --text-muted: #a0aec0;
+      --primary-gradient: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+      --accent-glow: rgba(168, 85, 247, 0.4);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+      position: relative;
+      padding: 40px 20px;
+    }
+
+    /* Ambient Animated Background Blobs */
+    .bg-blobs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .blob-1 {
+      width: 350px;
+      height: 350px;
+      background: #7c3aed;
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: #3b82f6;
+      bottom: -10%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #ec4899;
+      top: 40%;
+      left: 70%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(30px, -50px) scale(1.10);
+      }
+      66% {
+        transform: translate(-20px, 20px) scale(0.95);
+      }
+    }
+
+    /* Content Container */
+    .container {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+
+    /* Profile Header */
+    .profile-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    /* Avatar Placeholder (Change URL inside src to update your profile pic) */
+    .profile-avatar-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 16px;
+    }
+
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      background: var(--primary-gradient);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .profile-avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #fff 40%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Section Subtitle */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin: 20px 0 12px;
+      align-self: flex-start;
+      padding-left: 8px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Links List */
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Link Buttons */
+    .btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: rgba(168, 85, 247, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 25px rgba(168, 85, 247, 0.15);
+    }
+
+    .btn:active {
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .btn-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-icon {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-arrow {
+      font-size: 14px;
+      opacity: 0.4;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+      opacity: 0.8;
+    }
+
+    /* Featured/Primary Button (Gradients) */
+    .btn-primary {
+      background: var(--primary-gradient);
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #b55fe6 0%, #4f46e5 100%);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+      border-color: transparent;
+    }
+
+    /* Loading Shimmer skeleton screen */
+    .shimmer-card {
+      height: 60px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+    }
+
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 16px;
+      }
+      .profile-card {
+        padding: 24px 16px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .btn {
+        padding: 16px 20px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient glowing blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    
+    <!-- Profile Header Card -->
+    <header class="profile-card">
+      <div class="profile-avatar-container">
+        <!-- Change the src to your custom logo/avatar when ready, e.g. "avatar.png" -->
+        <!-- Currently falls back to a clean text monogram -->
+        <div class="profile-avatar-placeholder" id="profile-avatar">PD</div>
+      </div>
+      <h1 id="shop-title">PrimeDuplex</h1>
+      <p class="profile-bio" id="shop-bio">Unique designs printed on premium apparel, home decor, & accessories. Shop our latest drops below! 👇</p>
+    </header>
+
+    <!-- Dynamic Featured Section -->
+    <div class="section-title" id="dyn-section-title" style="display: none;">Latest Drop</div>
+    <div class="links-list" id="links-container">
+      <!-- Loading skeletons (replaced by JS fetch) -->
+      <div class="shimmer-card"></div>
+      <div class="shimmer-card"></div>
+      <div class="shimmer-card"></div>
+    </div>
+
+    <!-- Permanent Links Section -->
+    <div class="section-title">Shop Shop</div>
+    <div class="links-list" style="margin-top: 0;">
+      <a href="https://www.redbubble.com/people/PrimeDuplex/shop" class="btn btn-primary" id="main-store-btn" target="_blank" rel="noopener">
+        <div class="btn-content">
+          <span class="btn-icon">✨</span>
+          <span>Visit My Main Redbubble Store</span>
+        </div>
+        <span class="btn-arrow">➔</span>
+      </a>
+    </div>
+
+    <!-- Footer copyright -->
+    <footer>
+      PrimeDuplex &copy; 2026
+    </footer>
+
+  </div>
+
+  <script>
+    // Config: Replace this with your specific Cloudinary URL if needed.
+    // The versionless URL is standard and works automatically!
+    const DATA_URL = "https://res.cloudinary.com/dlqspf3o3/raw/upload/pod_auto_poster/bio_links.json";
+
+    async function loadBioLinks() {
+      const container = document.getElementById("links-container");
+      const dynTitle = document.getElementById("dyn-section-title");
+      const mainBtn = document.getElementById("main-store-btn");
+
+      try {
+        const response = await fetch(DATA_URL);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        // Update Title if it changes
+        if (data.design_name) {
+          dynTitle.textContent = `Latest Drop: ${data.design_name}`;
+          dynTitle.style.display = "block";
+        }
+
+        // Update Main store URL dynamically if present
+        if (data.shop_url) {
+          mainBtn.href = data.shop_url;
+        }
+
+        // Clear loading placeholders
+        container.innerHTML = "";
+
+        if (!data.links || data.links.length === 0) {
+          // If no links are active, show a clean message button
+          container.innerHTML = `
+            <div class="btn" style="pointer-events: none; justify-content: center; opacity: 0.7;">
+              <div class="btn-content">
+                <span class="btn-icon">🚀</span>
+                <span>New products dropping soon! Stay tuned.</span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Render dynamic links
+        data.links.forEach((link, index) => {
+          const btn = document.createElement("a");
+          btn.href = link.url;
+          btn.className = "btn";
+          btn.target = "_blank";
+          btn.rel = "noopener";
+          btn.id = `dynamic-link-${index}`;
+          btn.style.animationDelay = `${index * 0.1}s`; // Staggered entry
+
+          // Extract emoji from label if possible
+          const labelText = link.label;
+          const matchEmoji = labelText.match(/[\u{1F300}-\u{1F9FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}]/u);
+          const emoji = matchEmoji ? matchEmoji[0] : "🏷️";
+          const cleanLabel = labelText.replace(emoji, "").trim();
+
+          btn.innerHTML = `
+            <div class="btn-content">
+              <span class="btn-icon">${emoji}</span>
+              <span>${cleanLabel}</span>
+            </div>
+            <span class="btn-arrow">➔</span>
+          `;
+          
+          container.appendChild(btn);
+        });
+
+      } catch (error) {
+        console.error("Error loading bio links:", error);
+        
+        // Handle error: Fallback to showing a helpful message
+        container.innerHTML = `
+          <div class="btn" style="pointer-events: none; justify-content: center; opacity: 0.7;">
+            <div class="btn-content">
+              <span class="btn-icon">💡</span>
+              <span>Head directly to our store below to explore designs!</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize Page
+    document.addEventListener("DOMContentLoaded", loadBioLinks);
+  </script>
+</body>
+</html>
