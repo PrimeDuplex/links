@@ -406,7 +406,8 @@
       const mainBtn = document.getElementById("main-store-btn");
 
       try {
-        const response = await fetch(DATA_URL);
+        // Append a cache-busting timestamp so that the browser and CDN always fetch the latest file
+        const response = await fetch(DATA_URL + "?t=" + Date.now());
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
